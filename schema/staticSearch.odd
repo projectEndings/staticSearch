@@ -1608,6 +1608,11 @@
             <cell><ref target="https://hcmc.uvic.ca/svn/graves/config_staticSearch.xml">SVN</ref></cell>
           </row>
           <row>
+            <cell><ref target="https://goethe-biographica.de/">PROPYLÄENL: Goethes Biographica</ref></cell>
+            <cell><ref target="https://goethe-biographica.de/suche.html">Search</ref></cell>
+            <cell></cell>
+          </row>
+          <row>
             <cell><ref target="https://www.transgendermediaportal.org/">The Transgender Media Portal</ref></cell>
             <cell><ref target="https://www.transgendermediaportal.org/search.html">Search</ref></cell>
             <cell><ref target="https://github.com/TMPortal/TMPFactory/blob/main/tmpStaticSearch/config_transmediaportal.xml">GitHub</ref></cell>
