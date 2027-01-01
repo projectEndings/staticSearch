@@ -160,5 +160,20 @@
       
     </xsl:copy>
   </xsl:template>
-    
+  
+  <xd:doc>
+    <xd:desc>This works around a bug whereby the use of an attList[@org="choice"] in which 
+    both child attLists contain the same attribute (albeit with a different fixed 
+    value) results in two copies of the same attribute in the documentation output 
+    (see issue #396). We suppress the whole table-row for any attribute with the same
+    name as an attribute in a preceding-sibling row.</xd:desc>
+  </xd:doc>
+  <xsl:template match="tr[child::td[@class='Attribute']]">
+    <xsl:variable name="attName" as="xs:string" select="child::td[@class='Attribute']/child::span[@class='att']/text()"/>
+    <xsl:choose>
+      <xsl:when test="preceding-sibling::tr[child::td[@class='Attribute']/child::span[@class='att'][text() eq $attName]]"/>
+      <xsl:otherwise><xsl:next-match/></xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+  
 </xsl:stylesheet>
